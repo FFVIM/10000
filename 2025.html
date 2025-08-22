@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> เว็บบันทึกรายได้ประจำวัน</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a; /* slate-900 */
+      --bg2:#1e293b; /* slate-800 */
+      --card:rgba(255,255,255,.10);
+      --stroke:rgba(255,255,255,.12);
+      --text:#e2e8f0; /* slate-200 */
+      --muted:#94a3b8; /* slate-400 */
+      --accent:#a78bfa; /* violet-400 */
+      --accent-2:#f472b6; /* pink-400 */
+      --good:#34d399; /* emerald */
+      --warn:#fbbf24; /* amber */
+      --bad:#fb7185;  /* rose */
+      --glass:rgba(255,255,255,.06);
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Kanit',system-ui,sans-serif; color:var(--text);
+      background: radial-gradient(1200px 900px at 15% -10%, #1f2a44 0%, transparent 60%),
+                  radial-gradient(1100px 800px at 110% 10%, #281a3e 0%, transparent 60%),
+                  linear-gradient(180deg, #0b1222 0%, #0a0f1c 100%);
+      background-attachment: fixed;
+    }
+    .container{max-width:1160px;margin:0 auto;padding:24px}
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+      background: conic-gradient(from 200deg, var(--accent), var(--accent-2));
+      color:white; font-weight:700; box-shadow:var(--shadow)
+    }
+    h1{font-size:24px;margin:0;font-weight:700;letter-spacing:.3px}
+    .subtitle{color:var(--muted);font-size:14px;margin-top:2px}
+
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    @media (max-width:960px){.grid{grid-template-columns:1fr;}}
+
+    .card{background:var(--glass);border:1px solid var(--stroke);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card .head{padding:18px 20px;border-bottom:1px solid var(--stroke);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .card .body{padding:18px 20px}
+
+    .login{
+      max-width:520px;margin:10vh auto;padding:28px 24px;background:var(--glass);
+      border:1px solid var(--stroke);border-radius:26px;box-shadow:var(--shadow)
+    }
+    .login h2{margin:0 0 8px;font-size:28px}
+    .field{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+    label{font-size:14px;color:var(--muted)}
+    input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="search"]{
+      width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--stroke);
+      background:rgba(15,23,42,.6);color:var(--text);outline:none;
+      transition:.2s border-color, .2s background
+    }
+    input::placeholder{color:#64748b}
+    input:focus{border-color:var(--accent);background:rgba(15,23,42,.8)}
+
+    .btn{
+      display:inline-flex;align-items:center;gap:8px; padding:10px 14px;border-radius:12px;border:1px solid var(--stroke);
+      background:linear-gradient(135deg, rgba(167,139,250,.18), rgba(244,114,182,.18));
+      color:white;cursor:pointer;font-weight:600;transition:.2s transform,.2s filter,.2s opacity
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn.secondary{background:transparent}
+    .btn.bad{background:linear-gradient(135deg, rgba(251,113,133,.18), rgba(244,114,182,.18))}
+
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    @media (max-width:960px){.stats{grid-template-columns:repeat(2,1fr)}}
+    .stat{padding:16px;border-radius:18px;border:1px solid var(--stroke);background:rgba(255,255,255,.04)}
+    .stat .k{font-size:12px;color:var(--muted)}
+    .stat .v{font-size:22px;margin-top:6px}
+
+    .progress{height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid var(--stroke)}
+    .bar{height:100%;width:0%;background:linear-gradient(90deg, var(--good), var(--accent));transition:width .5s ease}
+
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:12px 10px;border-bottom:1px solid var(--stroke);text-align:left}
+    th{font-size:12px;color:var(--muted);font-weight:600}
+    td{font-size:14px}
+    tbody tr:hover{background:rgba(255,255,255,.03)}
+    .chip{font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.06);color:var(--muted)}
+    .actions{display:flex;gap:8px}
+
+    .footer{margin-top:18px;color:var(--muted);font-size:12px;text-align:center;opacity:.8}
+
+    .pill{
+      display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border-radius:999px;border:1px solid var(--stroke);
+      background:rgba(255,255,255,.05);font-size:13px
+    }
+
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+    .hide{display:none !important}
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section id="auth" class="login hide">
+    <h2>เข้าสู่ระบบ</h2>
+    <p class="subtitle">กรอกชื่อผู้ใช้และรหัสผ่านเพื่อเข้าเว็บบันทึกรายได้ (ธีมห้องนอนอบอุ่น)</p>
+    <div class="field">
+      <label>ชื่อผู้ใช้</label>
+      <input id="u" type="text" placeholder="เช่น nektri" autocomplete="username" />
+    </div>
+    <div class="field">
+      <label>รหัสผ่าน</label>
+      <input id="p" type="password" placeholder="เช่น 11111" autocomplete="current-password" />
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="loginBtn">เข้าสู่ระบบ</button>
+      <span class="pill">ตัวอย่างเข้าใช้: <b>s</b>  <b></b>s</span>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div id="app" class="container hide">
+    <header>
+      <div class="brand">
+        <div class="logo">ZZ</div>
+        <div>
+          <h1>โอ้เก็บเงิน10,000</h1>
+          <div class="subtitle">เว็บบันทึกรายได้ประจำวัน — บรรยากาศห้องนอนอบอุ่น ☁️🛏️</div>
+        </div>
+      </div>
+      <div class="row">
+        <span id="welcome" class="pill"></span>
+        <button class="btn secondary" id="logoutBtn">ออกจากระบบ</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT: INPUT + TABLE -->
+      <section class="card">
+        <div class="head">
+          <div class="row">
+            <span class="pill">เพิ่มรายการรายได้</span>
+            <span class="chip" id="todayChip"></span>
+          </div>
+          <div class="row">
+            <input id="search" type="search" placeholder="ค้นหาโน้ต/วันที่ (พิมพ์แล้วกรอง)" />
+          </div>
+        </div>
+        <div class="body">
+          <div class="row">
+            <div class="field" style="min-width:180px;flex:1">
+              <label>วันที่ได้เงิน</label>
+              <input id="date" type="date" />
+            </div>
+            <div class="field" style="min-width:160px;flex:1">
+              <label>จำนวนเงิน (บาท)</label>
+              <input id="amount" type="number" placeholder="เช่น 100" min="0" step="1" />
+            </div>
+            <div class="field" style="min-width:220px;flex:2">
+              <label>หมายเหตุ (ใส่ก็ได้)</label>
+              <input id="note" type="text" placeholder="เช่น ค่าแรง, ค่าขายของ" />
+            </div>
+          </div>
+          <div class="row" style="margin-top:6px">
+            <button class="btn" id="saveBtn">บันทึกรายได้</button>
+            <button class="btn secondary" id="clearTodayBtn" title="ลบรายการของวันที่ที่เลือก">ลบของวันที่นี้</button>
+            <span class="chip">บันทึกแล้วจะเก็บไว้ในอุปกรณ์ (LocalStorage)</span>
+          </div>
+
+          <div style="margin:14px 0 8px" class="row">
+            <span class="pill">รายการทั้งหมด</span>
+            <span class="chip" id="countChip"></span>
+          </div>
+
+          <div class="table-wrap" style="overflow:auto;border:1px solid var(--stroke);border-radius:16px">
+            <table>
+              <thead>
+                <tr>
+                  <th>วันที่</th>
+                  <th>จำนวน (บาท)</th>
+                  <th>สะสมถึงวันนั้น</th>
+                  <th>หมายเหตุ</th>
+                  <th style="width:120px">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: STATS -->
+      <aside class="card">
+        <div class="head">
+          <div class="row">
+            <span class="pill">สรุปวันนี้ & เป้าหมาย</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="stats" style="margin-bottom:12px">
+            <div class="stat">
+              <div class="k">รายได้วันนี้</div>
+              <div class="v" id="todayIncome">–</div>
+            </div>
+            <div class="stat">
+              <div class="k">เมื่อวาน</div>
+              <div class="v" id="yesterdayIncome">–</div>
+            </div>
+            <div class="stat">
+              <div class="k">รวมทั้งหมด</div>
+              <div class="v" id="totalIncome">–</div>
+            </div>
+            <div class="stat">
+              <div class="k">เฉลี่ย/วัน (เดือนนี้)</div>
+              <div class="v" id="avgMonth">–</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>ตั้งเป้าหมายการออม (บาท)</label>
+            <input id="goal" type="number" placeholder="เช่น 5000" min="0" step="1" />
+          </div>
+          <div class="row" style="margin-top:6px">
+            <button class="btn" id="saveGoal">บันทึกเป้าหมาย</button>
+            <span class="chip" id="goalChip">ยังไม่ตั้งเป้าหมาย</span>
+          </div>
+          <div style="margin:16px 0 8px">
+            <div class="progress"><div class="bar" id="bar"></div></div>
+          </div>
+          <div class="subtitle" id="progressText">—</div>
+
+          <div style="margin-top:18px" class="row">
+            <button class="btn secondary" id="exportBtn">ส่งออกข้อมูล (.json)</button>
+            <button class="btn bad" id="resetBtn">รีเซ็ตข้อมูลทั้งหมด</button>
+          </div>
+
+          <div class="footer">เก็บเงินหนึ่งหมื่นบาท ✔️</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // ===== Utilities
+    const $ = (id)=>document.getElementById(id);
+    const fmt = new Intl.NumberFormat('th-TH');
+    const storeKey = 'bedroomBudget_entries_v1';
+    const goalKey = 'bedroomBudget_goal_v1';
+    const userKey = 'bedroomBudget_user_v1';
+
+    const todayISO = ()=> new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD
+    const toISO = (d)=> new Date(d).toLocaleDateString('sv-SE');
+
+    const load = (k, fallback)=>{
+      try{ const v = localStorage.getItem(k); return v? JSON.parse(v) : fallback }catch(e){ return fallback }
+    }
+    const save = (k, v)=> localStorage.setItem(k, JSON.stringify(v));
+
+    // ===== Auth
+    const initAuth = ()=>{
+      const user = load(userKey, null);
+      if(user && user.name === 'nektri'){
+        showApp(user);
+      }else{
+        $('auth').classList.remove('hide');
+      }
+    }
+
+    $('loginBtn').addEventListener('click', ()=>{
+      const u = $('u').value.trim();
+      const p = $('p').value.trim();
+      if(u === 'nektri' && p === '29102221'){
+        const user = { name:'nektri', t:Date.now() };
+        save(userKey, user);
+        showApp(user);
+      }else{
+        alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+      }
+    });
+
+    $('logoutBtn').addEventListener('click', ()=>{
+      localStorage.removeItem(userKey);
+      location.reload();
+    })
+
+    const showApp = (user)=>{
+      $('auth').classList.add('hide');
+      $('app').classList.remove('hide');
+      $('welcome').textContent = `ยินดีต้อนรับ, ${user.name}`;
+      setupApp();
+    }
+
+    // ===== App Logic
+    let entries = load(storeKey, []);
+    let goal = load(goalKey, 0);
+
+    function setupApp(){
+      // Prefill today
+      $('date').value = todayISO();
+      $('todayChip').textContent = `วันนี้: ${new Date().toLocaleDateString('th-TH')}`;
+
+      // Goal
+      $('goal').value = goal || '';
+      render();
+
+      $('saveBtn').addEventListener('click', onSave);
+      $('clearTodayBtn').addEventListener('click', onClearDate);
+      $('saveGoal').addEventListener('click', ()=>{
+        goal = Number($('goal').value)||0; save(goalKey, goal); render();
+      });
+      $('resetBtn').addEventListener('click', onReset);
+      $('exportBtn').addEventListener('click', onExport);
+      $('search').addEventListener('input', render);
+    }
+
+    function onSave(){
+      const date = $('date').value || todayISO();
+      const amount = Number($('amount').value);
+      const note = $('note').value.trim();
+      if(!amount || amount < 0){ return alert('กรอกจำนวนเงินเป็นตัวเลขมากกว่า 0'); }
+      entries.push({ id:crypto.randomUUID(), date: toISO(date), amount, note });
+      save(storeKey, entries);
+      $('amount').value = '';
+      $('note').value = '';
+      render();
+    }
+
+    function onClearDate(){
+      const dd = $('date').value || todayISO();
+      const iso = toISO(dd);
+      if(confirm('ลบรายการทั้งหมดของวันที่ที่เลือก?')){
+        entries = entries.filter(x=> x.date !== iso);
+        save(storeKey, entries);
+        render();
+      }
+    }
+
+    function onReset(){
+      if(confirm('แน่ใจหรือไม่ว่าจะลบข้อมูลทั้งหมด?')){
+        entries = []; goal = 0;
+        localStorage.removeItem(storeKey);
+        localStorage.removeItem(goalKey);
+        render();
+      }
+    }
+
+    function onExport(){
+      const blob = new Blob([JSON.stringify({goal, entries}, null, 2)], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'bedroom-budget-data.json';
+      a.click();
+    }
+
+    function render(){
+      
+      const q = $('search').value?.toLowerCase() || '';
+      const list = [...entries]
+        .filter(x=> !q || x.note?.toLowerCase().includes(q) || x.date.includes(q))
+        .sort((a,b)=> a.date.localeCompare(b.date));
+
+      const byDate = {};
+      list.forEach(x=>{ byDate[x.date] = (byDate[x.date]||0)+Number(x.amount) })
+
+      
+      const dates = Object.keys(byDate).sort();
+      let cum=0; const rowsFrag = document.createDocumentFragment();
+      let todaySum = 0, ydaySum = 0, total = 0; 
+      const today = todayISO();
+      const yday = toISO(Date.now()-86400000);
+
+      dates.forEach(d=>{
+        const sum = byDate[d];
+        cum += sum; total = cum;
+        if(d===today) todaySum = sum;
+        if(d===yday) ydaySum = sum;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><span class="pill">${new Date(d).toLocaleDateString('th-TH')}</span></td>
+          <td><b>${fmt.format(sum)}</b></td>
+          <td><span class="chip">${fmt.format(cum)}</span></td>
+          <td>${list.filter(x=>x.date===d).map(x=>x.note).filter(Boolean).join(' • ') || '-'}</td>
+          <td>
+            <div class="actions">
+              <button class="btn secondary" data-act="edit" data-date="${d}">แก้ไข</button>
+              <button class="btn bad" data-act="del" data-date="${d}">ลบ</button>
+            </div>
+          </td>`;
+        rowsFrag.appendChild(tr);
+      })
+
+      const tbody = $('rows');
+      tbody.innerHTML='';
+      tbody.appendChild(rowsFrag);
+      $('countChip').textContent = `${dates.length} วัน / ${list.length} รายการ`;
+
+    
+      tbody.querySelectorAll('button').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          const d = e.currentTarget.getAttribute('data-date');
+          const act = e.currentTarget.getAttribute('data-act');
+          if(act==='del'){
+            if(confirm('ลบรายการทั้งหมดของวันนี้ใช่ไหม?')){
+              entries = entries.filter(x=> x.date !== d);
+              save(storeKey, entries); render();
+            }
+          }else if(act==='edit'){
+            const current = entries.filter(x=> x.date===d);
+            const old = current.reduce((s,x)=>s+x.amount,0);
+            const nv = prompt(`ใส่จำนวนรวมใหม่ของวันที่ ${new Date(d).toLocaleDateString('th-TH')} (เดิม ${old})`, old);
+            const num = Number(nv);
+            if(!isNaN(num) && num>=0){
+              
+              entries = entries.filter(x=> x.date!==d);
+              entries.push({ id:crypto.randomUUID(), date:d, amount:num, note:`แก้ไขรวม` });
+              save(storeKey, entries); render();
+            }
+          }
+        })
+      })
+
+    
+      $('todayIncome').textContent = todaySum? fmt.format(todaySum)+' ฿':'–';
+      $('yesterdayIncome').textContent = ydaySum? fmt.format(ydaySum)+' ฿':'–';
+      $('totalIncome').textContent = total? fmt.format(total)+' ฿':'–';
+
+      
+      const now = new Date();
+      const ym = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+      const thisMonthDays = new Set();
+      let thisMonthTotal = 0;
+      entries.forEach(x=>{
+        if(x.date.startsWith(ym)){
+          thisMonthTotal += Number(x.amount);
+          thisMonthDays.add(x.date);
+        }
+      })
+      const avg = thisMonthDays.size? (thisMonthTotal/thisMonthDays.size):0;
+      $('avgMonth').textContent = thisMonthDays.size? `${fmt.format(Math.round(avg))} ฿`:'–';
+
+      
+      if(goal>0){
+        $('goalChip').textContent = `เป้าหมาย: ${fmt.format(goal)} ฿`;
+        $('bar').style.width = Math.min(100, Math.round((total/goal)*100)) + '%';
+        $('progressText').textContent = total>=goal
+          ? `ถึงเป้าหมายแล้ว! เกินมา ${fmt.format(total-goal)} ฿`
+          : `คืบหน้า ${fmt.format(total)} / ${fmt.format(goal)} ฿ (เหลือ ${fmt.format(goal-total)} ฿)`;
+      }else{
+        $('goalChip').textContent = 'ยังไม่ตั้งเป้าหมาย';
+        $('bar').style.width = '0%';
+        $('progressText').textContent = 'ตั้งเป้าหมายเพื่อดูความคืบหน้า';
+      }
+    }
+
+    
+    initAuth();
+  </script>
+</body>
+</html>
